@@ -1,11 +1,11 @@
-﻿{
+{
   "spider": "",
   "wallpaper": "",
   "logo": "",
   "sites": [
     {
       "key": "cycan",
-      "name": "娆″厓鍩庡姩鐢?,
+      "name": "次元城动画",
       "type": 3,
       "api": "https://hibanama.github.io/tvbox-source/spider.js",
       "searchable": 1,
@@ -15,7 +15,7 @@
     },
     {
       "key": "anime1",
-      "name": "Anime1 鍕曠暙",
+      "name": "Anime1 動畫",
       "type": 3,
       "api": "https://hibanama.github.io/tvbox-source/spider.js",
       "searchable": 1,
