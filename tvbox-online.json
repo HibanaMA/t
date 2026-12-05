@@ -1,13 +1,13 @@
-{
+﻿{
   "spider": "",
   "wallpaper": "",
   "logo": "",
   "sites": [
     {
       "key": "cycan",
-      "name": "次元城动画",
+      "name": "娆″厓鍩庡姩鐢?,
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/HibanaMA/tvbox-source@main/spider.js",
+      "api": "https://hibanama.github.io/tvbox-source/spider.js",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
@@ -15,9 +15,9 @@
     },
     {
       "key": "anime1",
-      "name": "Anime1 動畫",
+      "name": "Anime1 鍕曠暙",
       "type": 3,
-      "api": "https://cdn.jsdelivr.net/gh/HibanaMA/tvbox-source@main/spider.js",
+      "api": "https://hibanama.github.io/tvbox-source/spider.js",
       "searchable": 1,
       "quickSearch": 0,
       "filterable": 0,
