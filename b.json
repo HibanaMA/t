@@ -1,32 +1,27 @@
 {
-  "spider": "",
-  "wallpaper": "",
-  "logo": "",
   "sites": [
     {
-      "key": "cycdm",
+      "key": "drpy_js_cycdm",
       "name": "次元城动画",
       "type": 3,
-      "api": "csp_DrpY",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/cycdm.js",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 0,
-      "ext": "https://cdn.jsdelivr.net/gh/HibanaMA/t@main/cycdm.js"
+      "filterable": 0
     },
     {
-      "key": "anime1",
+      "key": "drpy_js_anime1",
       "name": "Anime1 動畫",
       "type": 3,
-      "api": "csp_DrpY",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/master/lib/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/anime1.js",
       "searchable": 1,
       "quickSearch": 0,
-      "filterable": 0,
-      "ext": "https://cdn.jsdelivr.net/gh/HibanaMA/t@main/anime1.js"
+      "filterable": 0
     }
   ],
   "parses": [],
   "flags": [],
-  "ijk": [],
-  "ads": [],
   "lives": []
 }
