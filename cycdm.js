@@ -18,15 +18,31 @@ var PASSWORD = 'a12345678';
 
 var loginToken = '';
 
+// 不同版本客户端暴露的请求函数名不一样：req（net.js）或 http（Java 绑定）
+var REQ = null;
+try {
+    if (typeof req === 'function') REQ = req;
+} catch (e) {}
+if (!REQ) {
+    try {
+        if (typeof http === 'function') REQ = http;
+    } catch (e) {}
+}
+
 function text(url, headers, method, body) {
+    if (!REQ) return '';
     var opt = { headers: headers || HDR };
     if (method) opt.method = method;
     if (body !== undefined && body !== null) opt.body = body;
-    var r = req(url, opt);
-    if (!r) return '';
-    var c = r.content;
-    if (c === undefined || c === null) return '';
-    return String(c);
+    try {
+        var r = REQ(url, opt);
+        if (!r) return '';
+        var c = r.content;
+        if (c === undefined || c === null) return '';
+        return String(c);
+    } catch (e) {
+        return '';
+    }
 }
 
 function json(url, headers, method, body) {
@@ -88,7 +104,12 @@ function totalOf(data) {
 }
 
 var spider = {
-    init: function (cfg) {},
+    init: function (cfg) {
+        try {
+            console.log('[cycdm] init  req=' + (typeof req) + '  http=' + (typeof http) +
+                '  pdfh=' + (typeof pdfh) + '  REQ=' + (REQ ? 'ok' : 'missing'));
+        } catch (e) {}
+    },
 
     home: function (filter) {
         var years = ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015'];
