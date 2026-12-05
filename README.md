@@ -1,8 +1,8 @@
 # t
 
-TVBox 自用源：**次元城动画** + **Anime1 動畫**。
+TVBox 自用源：**次元城动画** + **Anime1 動畫**，两个站点各自独立一个 js。
 
-两站共用 `s.js`，靠 `init(cfg).skey` 分派（`cycan` / `anime1`），只用 TVBox 内置的 QuickJS 引擎（`req` / `pdfh` / `pdfa`），不需要 jar。
+只用 TVBox 内置的 QuickJS 引擎（`req` / `pdfh` / `pdfa`），不需要 jar，也不需要第三方服务。
 
 ## 配置地址
 
@@ -10,25 +10,31 @@ TVBox 自用源：**次元城动画** + **Anime1 動畫**。
 https://hibanama.github.io/t/a.json
 ```
 
-更短（内容相同，文件名叫 index.html 但内容是纯 JSON）：
+更短（内容相同）：
 
 ```
 https://hibanama.github.io/t/
 ```
 
-备用：
+## 文件
 
-```
-https://cdn.jsdelivr.net/gh/HibanaMA/t@main/a.json
-https://raw.githubusercontent.com/HibanaMA/t/main/a.json
-```
+| 文件 | 站点 | key |
+|---|---|---|
+| `cycdm.js` | 次元城动画 | `cycan` |
+| `anime1.js` | Anime1 動畫 | `anime1` |
+| `a.json` / `index.html` | 配置（两条 api 分别指向上面的 js） | |
+| `tvbox.json` | 本地版配置（`clan://localhost/TVBox/`） | |
 
 ## 本地用
 
-`tvbox.json` 是本地版，两条 `api` 是 `clan://localhost/TVBox/s.js`。
-把 `s.js` 放进盒子内部存储的 `TVBox` 文件夹，导入 `tvbox.json`，路径不用改。
+把 `cycdm.js`、`anime1.js` 一起放进盒子内部存储的 `TVBox` 文件夹，再导入 `tvbox.json`，路径不用改：
 
-## 站点
+```
+clan://localhost/TVBox/cycdm.js
+clan://localhost/TVBox/anime1.js
+```
+
+## 站点说明
 
 | key | 名称 | 说明 |
 |---|---|---|
@@ -39,8 +45,8 @@ https://raw.githubusercontent.com/HibanaMA/t/main/a.json
 
 ## 更新代码后为什么不生效
 
-1. **客户端**：js 模块缓存 7 天。改完把文件名改掉（`s2.js`）并同步改 `a.json` 里的地址，或清一次 App 数据。
-2. **Pages / jsDelivr**：Pages 每次 push 需几十秒重建；jsDelivr 对 `@main` 缓存更久（用 `@<commit-sha>` 可绕过）。
+1. **客户端**：js 模块缓存 7 天。改完把文件名改掉（`cycdm2.js`）并同步改 `a.json` 里对应的 `api`，或清一次 App 数据。
+2. **Pages**：每次 push 需几十秒重建。
 
 省事做法：文件名带版本号。
 
