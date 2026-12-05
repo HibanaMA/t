@@ -1,0 +1,32 @@
+{
+  "spider": "",
+  "wallpaper": "",
+  "logo": "",
+  "sites": [
+    {
+      "key": "cycan",
+      "name": "次元城动画",
+      "type": 3,
+      "api": "clan://localhost/TVBox/spider.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "ext": ""
+    },
+    {
+      "key": "anime1",
+      "name": "Anime1 動畫",
+      "type": 3,
+      "api": "clan://localhost/TVBox/spider.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "ext": ""
+    }
+  ],
+  "parses": [],
+  "flags": [],
+  "ijk": [],
+  "ads": [],
+  "lives": []
+}
