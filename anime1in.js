@@ -34,12 +34,7 @@ var rule = {
             var slug = String(href).replace(/^\\/+|\\/+$/g, '');
             if (!slug) return;
 
-            out.push({
-                title: String(name).trim(),
-                url: slug,
-                img: '',
-                desc: ''
-            });
+            out.push({ title: String(name).trim(), url: slug, img: '', desc: '' });
         });
 
         setResult(out.slice(0, 60));
@@ -60,12 +55,7 @@ var rule = {
             var slug = String(href).replace(/^\\/+|\\/+$/g, '');
             if (!slug) return;
 
-            out.push({
-                title: String(name).trim(),
-                url: slug,
-                img: '',
-                desc: ''
-            });
+            out.push({ title: String(name).trim(), url: slug, img: '', desc: '' });
         });
 
         var start = (page - 1) * 60;
@@ -87,7 +77,6 @@ var rule = {
             out.push({ title: String(name).trim(), url: slug, img: '', desc: '' });
         });
 
-        // 兜底：搜索结果可能是普通文章列表
         if (!out.length) {
             var as = pdfa(html, 'article');
             as.forEach(function(art) {
@@ -104,8 +93,11 @@ var rule = {
     `,
 
     二级: `js:
+        // drpy 的 input 是 detailUrl 拼出的 URL，形如 /2026-xxx/
         var raw = String(input || '');
-        var slug = raw.replace(/^https?:\\/\\/[^\\/]+\\//, '').replace(/^\\/+|\\/+$/g, '');
+        var slug = raw.replace(/^https?:\\/\\/[^\\/]+\\//, '')
+                      .replace(/[?#].*$/, '')
+                      .replace(/^\\/+|\\/+$/g, '');
         if (!slug) throw new Error('无法识别影片：' + raw);
 
         var html = request(HOST + '/' + slug + '/');
@@ -116,45 +108,58 @@ var rule = {
 
         var eps = [];
         var seen = {};
-
         var as = pdfa(html, 'a');
+
         as.forEach(function(a) {
             var href = pdfh(a, 'a&&href') || '';
             var txt = pdfh(a, 'a&&Text') || '';
 
-            // 集页面形如 /slug-10012000
-            var m = String(href).match(new RegExp('^/?' + slug.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&') + '-(\\\\d{5,})/?$'));
+            // 必须是以本剧 slug 开头的集链接，避免混入同页的其他番剧
+            var prefix = '/' + slug + '-';
+            if (String(href).indexOf(prefix) !== 0) return;
+
+            var m = String(href).match(/-(\\d{5,})\\/?$/);
             if (!m) return;
 
             var key = m[1];
             if (seen[key]) return;
             seen[key] = 1;
 
-            var nm = String(txt).replace(/[#$]/g, ' ').trim() || ('第' + key + '集');
-            // 去掉名字里自带的 [12] 章节号
-            eps.push(nm + '$' + slug + '-' + key);
+            // 链接文本是 "番剧名 [12]"，取方括号里的集数
+            var num = (String(txt).match(/\\[(\\d+)\\]/) || [])[1];
+            if (num === undefined) num = Math.floor(Number(key) / 1000) - 10000;
+            if (!(num >= 0)) return;
+
+            eps.push({ n: Number(num), s: '第' + Number(num) + '集$' + slug + '-' + key });
         });
 
-        // 兜底：直接正则扫链接
         if (!eps.length) {
-            var re = new RegExp('/' + slug.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&') + '-(\\\\d{5,})', 'g');
+            var re = new RegExp('\\/' + slug + '-(\\\\d{5,})', 'g');
             var mm;
             while ((mm = re.exec(html)) !== null) {
                 if (seen[mm[1]]) continue;
                 seen[mm[1]] = 1;
-                eps.push('第' + mm[1] + '集$' + slug + '-' + mm[1]);
+                var n2 = Math.floor(Number(mm[1]) / 1000) - 10000;
+                if (!(n2 >= 0)) continue;
+                eps.push({ n: n2, s: '第' + n2 + '集$' + slug + '-' + mm[1] });
             }
         }
 
-        eps.reverse();
+        eps.sort(function(x, y) { return x.n - y.n; });
+
+        var playList = [];
+        eps.forEach(function(x) { playList.push(x.s); });
+
+        var lastEp = eps.length ? eps[eps.length - 1].n : 0;
 
         VOD = {
             vod_id: slug,
             vod_name: name,
             vod_pic: '',
-            vod_content: '来源：anime1.in',
+            vod_remarks: lastEp ? ('更新至第' + lastEp + '集') : '',
+            vod_content: '来源：anime1.in\\n集数：' + eps.length,
             vod_play_from: 'Anime1.in',
-            vod_play_url: eps.join('#')
+            vod_play_url: playList.join('#')
         };
     `,
 
