@@ -1,6 +1,16 @@
 {
   "sites": [
     {
+      "key": "drpy_js_haopian",
+      "name": "好片严选",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/haopian.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
       "key": "drpy_js_dbku",
       "name": "独播库",
       "type": 3,
