@@ -36,14 +36,20 @@ function wire(ws, onEvent) {
     };
 }
 
-async function pickPage() {
+async function pickPage(match) {
     const ts = await listTargets();
-    return ts.find(t => t.type === 'page');
+    const pages = ts.filter(t => t.type === 'page');
+    if (match) {
+        const hit = pages.find(p => (p.url + ' ' + p.title).indexOf(match) >= 0);
+        if (hit) return hit;
+    }
+    return pages[pages.length - 1];
 }
 
 async function main() {
     const mode = process.argv[2];
-    let page = await pickPage();
+    const at = (process.argv.find(a => a.indexOf('--at=') === 0) || '').slice(5);
+    let page = await pickPage(at);
     if (!page) { console.log('没有可用的页面目标'); return; }
 
     if (mode === 'list') {
@@ -61,7 +67,7 @@ async function main() {
     const ws = await connect(page.webSocketDebuggerUrl);
 
     if (mode === 'eval') {
-        const expr = process.argv[3];
+        const expr = process.argv.find(a => a.indexOf('--at=') !== 0 && /^[^\-]/.test(a) && process.argv.indexOf(a) > 2) || process.argv[3];
         wire(ws, null);
         await send(ws, 'Runtime.enable');
         const r = await send(ws, 'Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
