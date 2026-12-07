@@ -386,6 +386,9 @@ var rule = {
             finalUrl = finalUrl + (finalUrl.indexOf('?') >= 0 ? '&' : '?') + '_=.mp4';
         }
 
+        log('[cycdm-fix] lazy 出地址 -> ' + finalUrl);
+        log('[cycdm-fix] 返回 jx=0 parse=0（客户端不该走嗅探）');
+
         input = {
             jx: 0,
             parse: 0,

@@ -5,7 +5,7 @@
       "name": "次元城动画",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/cycdm-fix.js?v=2",
+      "ext": "https://hibanama.github.io/t/cycdm-fix.js?v=3",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
