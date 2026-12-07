@@ -10,7 +10,7 @@ var rule = {
     class_url: 'popular&recent&hot&fantasy&romance&comedy&action&scifi',
 
     searchable: 2,
-    quickSearch: 0,
+    quickSearch: 1,
     filterable: 0,
     limit: 30,
     play_parse: true,

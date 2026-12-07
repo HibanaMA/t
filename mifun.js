@@ -10,7 +10,7 @@ var rule = {
     class_url: '1&2&3&4&5',
 
     searchable: 2,
-    quickSearch: 0,
+    quickSearch: 1,
     filterable: 0,
     limit: 36,
     play_parse: true,

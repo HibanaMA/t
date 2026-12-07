@@ -7,7 +7,7 @@
       "api": "https://hibanama.github.io/t/drpy2.min.js",
       "ext": "https://hibanama.github.io/t/cycdm.js?v=3",
       "searchable": 1,
-      "quickSearch": 0,
+      "quickSearch": 1,
       "filterable": 0
     },
     {
@@ -17,7 +17,7 @@
       "api": "https://hibanama.github.io/t/drpy2.min.js",
       "ext": "https://hibanama.github.io/t/mifun.js?v=3",
       "searchable": 1,
-      "quickSearch": 0,
+      "quickSearch": 1,
       "filterable": 0
     },
     {
@@ -27,7 +27,7 @@
       "api": "https://hibanama.github.io/t/drpy2.min.js",
       "ext": "https://hibanama.github.io/t/anime1in.js?v=3",
       "searchable": 1,
-      "quickSearch": 0,
+      "quickSearch": 1,
       "filterable": 0
     },
     {
@@ -47,7 +47,7 @@
       "api": "https://hibanama.github.io/t/drpy2.min.js",
       "ext": "https://hibanama.github.io/t/bainiao.js?v=3",
       "searchable": 1,
-      "quickSearch": 0,
+      "quickSearch": 1,
       "filterable": 0
     }
   ],

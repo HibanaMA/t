@@ -10,7 +10,7 @@ var rule = {
     class_url: '2026&2025&2024&2023&2022&2021&2020&2019&2018&2017&2016&2015',
 
     searchable: 2,
-    quickSearch: 0,
+    quickSearch: 1,
     filterable: 0,
     limit: 60,
     play_parse: true,
