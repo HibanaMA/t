@@ -152,6 +152,11 @@ var rule = {
 
         var lastEp = eps.length ? eps[eps.length - 1].n : 0;
 
+        // 有些条目（特别篇/归档页）页面上没有集链接，给个兜底项，至少能打开原页面
+        if (!playList.length) {
+            playList.push('原页面$RAW:' + slug);
+        }
+
         VOD = {
             vod_id: slug,
             vod_name: name,
@@ -167,6 +172,17 @@ var rule = {
         var ep = String(input || '').replace(/^\\/+|\\/+$/g, '');
         if (!ep) throw new Error('无法识别剧集');
 
+        if (ep.indexOf('RAW:') === 0) {
+            input = {
+                jx: 0,
+                parse: 0,
+                url: HOST + '/' + ep.slice(4) + '/',
+                header: {
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0.0.0 Safari/537.36',
+                    'Referer': HOST + '/'
+                }
+            };
+        } else {
         var html = request(HOST + '/' + ep);
         var frame = pdfh(html, 'iframe&&src') || '';
 
@@ -196,5 +212,6 @@ var rule = {
                 'Referer': HOST + '/'
             }
         };
+        }
     `
 };
