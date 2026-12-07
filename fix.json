@@ -35,7 +35,7 @@
       "name": "稀饭动漫",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/xifan.js?v=1",
+      "ext": "https://hibanama.github.io/t/xifan.js?v=2",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0
@@ -45,7 +45,7 @@
       "name": "白鸟社",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/bainiao.js?v=1",
+      "ext": "https://hibanama.github.io/t/bainiao.js?v=2",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0

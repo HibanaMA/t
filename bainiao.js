@@ -3,7 +3,7 @@ var rule = {
     host: 'https://bainiaoshe.com',
     homeUrl: '/',
     url: '',
-    searchUrl: '',
+    searchUrl: '/api/media-catalog?action=search&channel=all&limit=100&q=**',
     detailUrl: '/api/media-catalog?action=detail&id=fyid&channel=anime&warmEp=0',
 
     class_name: '热门&最新&热播&奇幻&恋爱&搞笑&动作&科幻',

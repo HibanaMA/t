@@ -88,6 +88,9 @@ function runRule(ruleCode, ctx) {
     return holder;
 }
 
+global.log = (...a) => console.log('[log]', ...a);
+global.print = (...a) => console.log('[print]', ...a);
+
 module.exports = { request, pdfa, pdfh, runRule };
 
 if (require.main === module) {
