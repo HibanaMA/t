@@ -19,6 +19,8 @@ https://hibanama.github.io/t/a.json
 | `drpy_js_anime1` | Anime1 動畫 | 规则可用，源站曾整修 |
 | `drpy_js_mifun` | MiFun | **已验证**（分类 5 个，播放 206 可取） |
 | `drpy_js_anime1in` | Anime1.in | **已验证**（年份分类 2026→2015，播放 m3u8 已能解析） |
+| `drpy_js_xifan` | 稀饭动漫 | **已验证**（年份分类 2026→2015，播放走嗅探） |
+| `drpy_js_bainiao` | 白鸟社 | **已验证**（需登录，8 个内容分类，播放 m3u8/mp4 均 206） |
 
 ## MiFun 说明
 
@@ -35,14 +37,29 @@ https://hibanama.github.io/t/a.json
 - 详情 `/{slug}/`，集页 `/{slug}-{集号}`，播放页 iframe `/_player_x_/{id}` → `<source src="m3u8">`
 - 播放源域名 `vv.jisuzyv.com` 在部分网络不可达（本机测试 000），规则解析无误
 
+## 白鸟社说明
+
+- 站：`bainiaoshe.com`，要登录（账号已内置在规则里）
+- **年份分类：没有**，用它的 8 个内容分组：热门 / 最新 / 热播 / 奇幻 / 恋爱 / 搞笑 / 动作 / 科幻
+- 列表：`/api/media-catalog?action=overview`；详情：`?action=detail&id=JMS_ANM_xxx&channel=anime`
+- 播放：POST `/api/media-source` `{action:'online',kind:'anime',workId,epIndex}` → `episode.video`(m3u8) 或 `episode.backups`(mp4)
+- 配额实测 `dailyQuota=999999`，等于不限
+- **cookie `jms_session_v1` 会过期**，过期后规则里那串要换新
+
+## 稀饭动漫说明
+
+- **年份分类：有**（`/browse/year/2026`），列表数据来自页面里的 `ld+json ItemList`
+- 播放不是直链：mp4 会 302 到联通沃盘并带时效签名，所以 `lazy` 用 `parse:1` 嗅探
+- 搜索页是客户端渲染，取不到数据，已设 `searchable: 0`
+
 ## 尚未完成
 
 | 站 | 卡点 |
 |---|---|
-| `next.xifanacg.com` | Next.js RSC + 客户端播放器组件，HTML 里无视频地址，需抓 XHR |
-| `ani.girigirilove.com` | SPA + SSO，主 bundle 无 API 路径 |
-| `bainiaoshe.com` | 登录要滑块拼图 `captchaTicket`，需真人登录一次 |
-| `agedm.io` | 源站 502 / 无响应，站点本身不可用 |
+| `agedm.io` | 桌面/iPhone UA、模拟 iPhone 全部 403，判断为客户端特征放行，需抓 App 请求 |
+| `502.girigirilove.com` | 桌面 UA / iPhone UA / Chrome 模拟 iPhone 均返回"暫不支持該地區訪問"，内容站只对 App 客户端放行 |
+
+
 
 ## 本地用
 
