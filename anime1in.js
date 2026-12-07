@@ -1,0 +1,194 @@
+var rule = {
+    title: 'Anime1.in',
+    host: 'https://anime1.in',
+    homeUrl: '/',
+    url: '/y-fyclass',
+    searchUrl: '/?s=**',
+    detailUrl: '/fyid/',
+
+    class_name: '2026&2025&2024&2023&2022&2021&2020&2019&2018&2017&2016&2015',
+    class_url: '2026&2025&2024&2023&2022&2021&2020&2019&2018&2017&2016&2015',
+
+    searchable: 2,
+    quickSearch: 0,
+    filterable: 0,
+    limit: 60,
+    play_parse: true,
+
+    headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'Referer': 'https://anime1.in/'
+    },
+
+    推荐: `js:
+        var html = request(HOST + '/y-2026');
+        var rows = pdfa(html, 'tbody tr');
+        var out = [];
+
+        rows.forEach(function(tr) {
+            var href = pdfh(tr, 'a&&href');
+            var name = pdfh(tr, 'a&&Text');
+            if (!href || !name) return;
+
+            var slug = String(href).replace(/^\\/+|\\/+$/g, '');
+            if (!slug) return;
+
+            out.push({
+                title: String(name).trim(),
+                url: slug,
+                img: '',
+                desc: ''
+            });
+        });
+
+        setResult(out.slice(0, 60));
+    `,
+
+    一级: `js:
+        var cate = String(MY_CATE || '2026');
+        var page = Number(MY_PAGE || 1);
+        var html = request(HOST + '/y-' + cate);
+        var rows = pdfa(html, 'tbody tr');
+        var out = [];
+
+        rows.forEach(function(tr) {
+            var href = pdfh(tr, 'a&&href');
+            var name = pdfh(tr, 'a&&Text');
+            if (!href || !name) return;
+
+            var slug = String(href).replace(/^\\/+|\\/+$/g, '');
+            if (!slug) return;
+
+            out.push({
+                title: String(name).trim(),
+                url: slug,
+                img: '',
+                desc: ''
+            });
+        });
+
+        var start = (page - 1) * 60;
+        setResult(out.slice(start, start + 60));
+    `,
+
+    搜索: `js:
+        var kw = String(KEY || '');
+        var html = request(HOST + '/?s=' + encodeURIComponent(kw));
+        var rows = pdfa(html, 'tbody tr');
+        var out = [];
+
+        rows.forEach(function(tr) {
+            var href = pdfh(tr, 'a&&href');
+            var name = pdfh(tr, 'a&&Text');
+            if (!href || !name) return;
+            var slug = String(href).replace(/^\\/+|\\/+$/g, '');
+            if (!slug) return;
+            out.push({ title: String(name).trim(), url: slug, img: '', desc: '' });
+        });
+
+        // 兜底：搜索结果可能是普通文章列表
+        if (!out.length) {
+            var as = pdfa(html, 'article');
+            as.forEach(function(art) {
+                var href = pdfh(art, 'a&&href');
+                var name = pdfh(art, '.entry-title&&Text') || pdfh(art, 'a&&Text');
+                if (!href || !name) return;
+                var slug = String(href).replace(/^https?:\\/\\/[^\\/]+\\//, '').replace(/^\\/+|\\/+$/g, '');
+                if (!slug || slug.indexOf('?') >= 0) return;
+                out.push({ title: String(name).trim(), url: slug, img: '', desc: '' });
+            });
+        }
+
+        setResult(out.slice(0, 60));
+    `,
+
+    二级: `js:
+        var raw = String(input || '');
+        var slug = raw.replace(/^https?:\\/\\/[^\\/]+\\//, '').replace(/^\\/+|\\/+$/g, '');
+        if (!slug) throw new Error('无法识别影片：' + raw);
+
+        var html = request(HOST + '/' + slug + '/');
+
+        var name = '';
+        var t = html.match(/<title[^>]*>([^<]*)<\\/title>/);
+        if (t) name = String(t[1]).split('&#8211;')[0].split('–')[0].trim();
+
+        var eps = [];
+        var seen = {};
+
+        var as = pdfa(html, 'a');
+        as.forEach(function(a) {
+            var href = pdfh(a, 'a&&href') || '';
+            var txt = pdfh(a, 'a&&Text') || '';
+
+            // 集页面形如 /slug-10012000
+            var m = String(href).match(new RegExp('^/?' + slug.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&') + '-(\\\\d{5,})/?$'));
+            if (!m) return;
+
+            var key = m[1];
+            if (seen[key]) return;
+            seen[key] = 1;
+
+            var nm = String(txt).replace(/[#$]/g, ' ').trim() || ('第' + key + '集');
+            // 去掉名字里自带的 [12] 章节号
+            eps.push(nm + '$' + slug + '-' + key);
+        });
+
+        // 兜底：直接正则扫链接
+        if (!eps.length) {
+            var re = new RegExp('/' + slug.replace(/[.*+?^\${}()|[\\]\\\\]/g, '\\\\$&') + '-(\\\\d{5,})', 'g');
+            var mm;
+            while ((mm = re.exec(html)) !== null) {
+                if (seen[mm[1]]) continue;
+                seen[mm[1]] = 1;
+                eps.push('第' + mm[1] + '集$' + slug + '-' + mm[1]);
+            }
+        }
+
+        eps.reverse();
+
+        VOD = {
+            vod_id: slug,
+            vod_name: name,
+            vod_pic: '',
+            vod_content: '来源：anime1.in',
+            vod_play_from: 'Anime1.in',
+            vod_play_url: eps.join('#')
+        };
+    `,
+
+    lazy: `js:
+        var ep = String(input || '').replace(/^\\/+|\\/+$/g, '');
+        if (!ep) throw new Error('无法识别剧集');
+
+        var html = request(HOST + '/' + ep);
+        var frame = pdfh(html, 'iframe&&src') || '';
+
+        if (!frame) throw new Error('未找到播放框架');
+
+        if (frame.indexOf('//') === 0) frame = 'https:' + frame;
+        else if (frame.indexOf('/') === 0) frame = HOST + frame;
+
+        var ph = request(frame, {headers: {'Referer': HOST + '/'}});
+        var src = '';
+
+        var sm = ph.match(/<source[^>]+src="([^"]+)"/i);
+        if (sm) src = sm[1];
+        if (!src) {
+            var sm2 = ph.match(/(https?:[^"'\\s<>\\\\]+\\.(?:m3u8|mp4)[^"'\\s<>\\\\]*)/i);
+            if (sm2) src = sm2[1].replace(/\\\\\\//g, '/');
+        }
+
+        if (!src) throw new Error('未解析到播放地址');
+
+        input = {
+            jx: 0,
+            parse: 0,
+            url: src,
+            header: {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0.0.0 Safari/537.36',
+                'Referer': HOST + '/'
+            }
+        };
+    `
+};
