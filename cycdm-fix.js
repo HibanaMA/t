@@ -378,10 +378,18 @@ var rule = {
         // ==========================
         // 4. 交给播放器
         // ==========================
+        var finalUrl = response.data.url;
+
+        // 次元城部分集的地址是 .mp3 后缀（内容其实是 mp4 且 206 正常），
+        // 客户端会把它当网页去嗅探，这里补一个 .mp4 尾巴让后缀判断通过
+        if (!/\\.(mp4|m3u8)(\\?|$)/i.test(finalUrl)) {
+            finalUrl = finalUrl + (finalUrl.indexOf('?') >= 0 ? '&' : '?') + '_=.mp4';
+        }
+
         input = {
             jx: 0,
             parse: 0,
-            url: response.data.url,
+            url: finalUrl,
             header: {
                 'User-Agent': 'Mozilla/5.0',
                 'Referer': 'https://www.cycani.org/'
