@@ -4,7 +4,7 @@ var rule = {
     homeUrl: '/',
     url: '',
     searchUrl: '',
-    detailUrl: '',
+    detailUrl: '/api/media-catalog?action=detail&id=fyid&channel=anime&warmEp=0',
 
     class_name: '热门&最新&热播&奇幻&恋爱&搞笑&动作&科幻',
     class_url: 'popular&recent&hot&fantasy&romance&comedy&action&scifi',
@@ -14,6 +14,7 @@ var rule = {
     filterable: 0,
     limit: 30,
     play_parse: true,
+    play_json: [],
 
     headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',

@@ -15,6 +15,7 @@ var rule = {
     filterable: 0,
     limit: 24,
     play_parse: true,
+    play_json: [],
 
     headers: {
         'User-Agent': 'Mozilla/5.0',

@@ -14,6 +14,7 @@ var rule = {
     filterable: 0,
     limit: 36,
     play_parse: true,
+    play_json: [],
 
     headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
@@ -44,7 +45,11 @@ var rule = {
     一级: `js:
         var cate = String(MY_CATE || '1');
         var page = Number(MY_PAGE || 1);
-        var html = request(HOST + '/vodtype/' + cate + '/' + page + '/');
+        // 第1页 /vodtype/1/   之后 /vodtype/1/page/2/
+        var listUrl = page > 1
+            ? HOST + '/vodtype/' + cate + '/page/' + page + '/'
+            : HOST + '/vodtype/' + cate + '/';
+        var html = request(listUrl);
         var items = pdfa(html, 'li.hl-list-item');
         var out = [];
 

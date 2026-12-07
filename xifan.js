@@ -2,9 +2,10 @@ var rule = {
     title: '稀饭动漫',
     host: 'https://next.xifanacg.com',
     homeUrl: '/',
+    detailUrl: '/anime/fyid',
     url: '/browse/year/fyclass?page=fypage',
     searchUrl: '',
-    detailUrl: '/anime/fyid',
+
 
     class_name: '2026&2025&2024&2023&2022&2021&2020&2019&2018&2017&2016&2015',
     class_url: '2026&2025&2024&2023&2022&2021&2020&2019&2018&2017&2016&2015',
@@ -14,6 +15,7 @@ var rule = {
     filterable: 0,
     limit: 24,
     play_parse: true,
+    play_json: [],
 
     headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
