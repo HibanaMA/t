@@ -4,7 +4,7 @@ var rule = {
     homeUrl: '/',
     url: '',
     searchUrl: '',
-    detailUrl: 'fyid',
+    detailUrl: '/detail/fyid',
 
     class_name: '日番&美番&剧场版&真人番剧&BD副音轨&演唱会',
     class_url: '2&3&21&20&24&26',
@@ -84,7 +84,10 @@ var rule = {
         };
 
         var raw = String(input || '');
-        var vid = (raw.match(/(\\d+)/) || [])[1];
+        // input 可能是 27117、/detail/27117 或完整 URL，统一取纯数字
+        // 取最后一个数字串（兼容 27117 / /detail/27117 / 完整URL，避免把 m3u8 里的 3、8 算进去）
+        var vm = raw.match(/(\\d+)(?!.*\\d)/);
+        var vid = vm ? vm[1] : '';
         if (!vid) throw new Error('无法识别番剧：' + raw);
 
         var d = JSON.parse(request(HOST + '/api.php/Vod/get_detail?vod_id=' + vid, {headers: H}));
