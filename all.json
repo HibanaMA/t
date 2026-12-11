@@ -1119,6 +1119,56 @@
       "quickSearch": 0,
       "changeable": 0,
       "jar": "https://hibanama.github.io/t/spider2.png;md5;95f26899d1e3329c032aff66d595eed2"
+    },
+    {
+      "key": "drpy_js_cycdm",
+      "name": "次元城动画",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/cycdm.js?v=3",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_mifun",
+      "name": "MiFun",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/mifun.js?v=3",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_anime1in",
+      "name": "Anime1.in",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/anime1in.js?v=2",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_xifan",
+      "name": "稀饭动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/xifan.js?v=2",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_bainiao",
+      "name": "白鸟社",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/bainiao.js?v=2",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
     }
   ],
   "parses": [
