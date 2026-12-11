@@ -127,7 +127,7 @@ var rule = {
             vod_actor: String(v.vod_actor || ''),
             vod_director: String(v.vod_director || ''),
             vod_content: String(v.vod_content || v.vod_blurb || ''),
-            vod_remarks: String(v.vod_remarks || '') + ' [id:' + vid + ' raw:' + raw + ']',
+            vod_remarks: String(v.vod_remarks || ''),
             vod_play_from: outFroms.join('$$$'),
             vod_play_url: outUrls.join('$$$')
         };
