@@ -12,15 +12,6 @@ var rule = {
     searchable: 0,
     quickSearch: 0,
     filterable: 0,
-    // drpy 的页数只认这里
-    pagecount: {
-        '2': 132,   // 日番
-        '3': 2,     // 美番
-        '21': 21,   // 剧场版
-        '20': 4,    // 真人番剧
-        '24': 2,    // BD副音轨
-        '26': 1     // 演唱会
-    },
     limit: 24,
     play_parse: true,
     play_json: [],
@@ -81,6 +72,16 @@ var rule = {
                 desc: String(v.vod_remarks || '') + (v.vod_year ? ' · ' + v.vod_year : '')
             });
         });
+
+        // 用接口返回的 total 实时算页数，写回 rule.pagecount（drpy 只认这个）
+        try {
+            if (typeof rule !== 'undefined' && rule) {
+                var total = Number((d && d.info && d.info.total) || 0);
+                var pages = total > 0 ? Math.ceil(total / size) : 1;
+                if (!rule.pagecount || typeof rule.pagecount !== 'object') rule.pagecount = {};
+                rule.pagecount[MY_CATE] = pages;
+            }
+        } catch (e) {}
 
         setResult(out);
     `,

@@ -81,10 +81,10 @@ function pdfh(html, rule) {
 function runRule(ruleCode, ctx) {
     const body = String(ruleCode).replace(/^\s*js:\s*/, '');
     const holder = { VOD: null, result: null, input: ctx.input || '' };
-    const fn = new Function('request', 'pdfa', 'pdfh', 'HOST', 'MY_CATE', 'MY_PAGE', 'KEY', 'setResult', 'holder',
+    const fn = new Function('request', 'pdfa', 'pdfh', 'HOST', 'MY_CATE', 'MY_PAGE', 'KEY', 'setResult', 'holder', 'rule',
         'var VOD = null; var input = holder.input;\n' + body + '\n;holder.VOD = VOD; holder.input = input;');
     fn(request, pdfa, pdfh, ctx.HOST, ctx.MY_CATE, ctx.MY_PAGE, ctx.KEY,
-        (l) => { holder.result = l; }, holder);
+        (l) => { holder.result = l; }, holder, ctx.rule || {});
     return holder;
 }
 
