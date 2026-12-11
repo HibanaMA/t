@@ -12,6 +12,12 @@ var rule = {
     searchable: 0,
     quickSearch: 0,
     filterable: 0,
+    // drpy 的页数只认这里，不设定的话 TVBox 认为只有 1 页
+    pagecount: {
+        '2026': 11, '2025': 9, '2024': 9, '2023': 9,
+        '2022': 8, '2021': 8, '2020': 6, '2019': 7,
+        '2018': 8, '2017': 6, '2016': 7, '2015': 6
+    },
     limit: 24,
     play_parse: true,
     play_json: [],

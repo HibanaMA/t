@@ -12,6 +12,15 @@ var rule = {
     searchable: 0,
     quickSearch: 0,
     filterable: 0,
+    // drpy 的页数只认这里
+    pagecount: {
+        '2': 132,   // 日番
+        '3': 2,     // 美番
+        '21': 21,   // 剧场版
+        '20': 4,    // 真人番剧
+        '24': 2,    // BD副音轨
+        '26': 1     // 演唱会
+    },
     limit: 24,
     play_parse: true,
     play_json: [],

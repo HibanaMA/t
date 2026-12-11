@@ -55,7 +55,7 @@
       "name": "GiriGiri 年份",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/giri-year.js?v=4",
+      "ext": "https://hibanama.github.io/t/giri-year.js?v=5",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0
@@ -65,7 +65,7 @@
       "name": "GiriGiri 类型",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/giri-type.js?v=4",
+      "ext": "https://hibanama.github.io/t/giri-type.js?v=5",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0
