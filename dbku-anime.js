@@ -124,7 +124,7 @@ var rule = {
                 var pm = String(href).match(/\\/vodplay\\/([\\d\\-]+)\\.html/);
                 if (!pm) return;
                 var nm = (pdfh(a, 'a&&Text') || pm[1]).replace(/[#$]/g, ' ').trim();
-                eps.push(nm + '$' + pm[1]);
+                eps.push(nm + '$' + HOST + '/vodplay/' + pm[1] + '.html');
             });
             if (eps.length) {
                 froms.push('独播库线路' + (idx + 1));
@@ -140,7 +140,7 @@ var rule = {
             while ((m = re.exec(html)) !== null) {
                 if (seen[m[1]]) continue;
                 seen[m[1]] = 1;
-                all.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + m[1]);
+                all.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + HOST + '/vodplay/' + m[1] + '.html');
             }
             if (all.length) {
                 froms.push('独播库');

@@ -1,8 +1,8 @@
 var rule = {
     title: '西瓜卡通',
     host: 'https://cn.xgcartoon.com',
-    homeUrl: '/',
-    url: '',
+    homeUrl: '/classify',
+    url: '/classify?type=fyclass&page=fypage',
     searchUrl: '',
     detailUrl: '/detail/fyid',
 
@@ -17,7 +17,7 @@ var rule = {
     play_json: [],
 
     headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
         'Referer': 'https://cn.xgcartoon.com/'
     },
 
@@ -25,10 +25,8 @@ var rule = {
         var html = request(HOST + '/classify');
         var out = [];
         var seen = {};
-
-        // 按卡片容器分块，块内分别取 slug / 标题 / 封面
         var blocks = html.split('topic-list-box');
-        blocks.forEach(function(b) {
+        blocks.slice(1).forEach(function(b) {
             if (out.length >= 36) return;
             var sm = b.match(/href="\\/detail\\/([a-z0-9\\-]+)"/);
             if (!sm) return;
@@ -47,23 +45,20 @@ var rule = {
                 desc: ''
             });
         });
-
         setResult(out);
     `,
 
     一级: `js:
         var cate = String(MY_CATE || 'kehuan');
         var page = Number(MY_PAGE || 1);
-
         var url = HOST + '/classify?type=' + cate;
         if (page > 1) url += '&page=' + page;
 
         var html = request(url);
         var out = [];
         var seen = {};
-
         var blocks = html.split('topic-list-box');
-        blocks.forEach(function(b) {
+        blocks.slice(1).forEach(function(b) {
             var sm = b.match(/href="\\/detail\\/([a-z0-9\\-]+)"/);
             if (!sm) return;
             var slug = sm[1];
@@ -81,7 +76,6 @@ var rule = {
                 desc: ''
             });
         });
-
         setResult(out);
     `,
 
@@ -93,7 +87,6 @@ var rule = {
 
         var html = request(HOST + '/detail/' + slug);
 
-        // 名称
         var name = '';
         var t = html.match(/<title[^>]*>([^<]*)<\\/title>/);
         if (t) {
@@ -101,14 +94,13 @@ var rule = {
             name = bk ? bk[1] : String(t[1]).split(/[_|]/)[0].trim();
         }
 
-        // 封面
         var pm = html.match(/https:\\/\\/static-a\\.xgcartoon\\.com\\/cover\\/[a-z0-9\\-_]+\\.jpg/);
         var pic = pm ? pm[0] : '';
 
-        // 章节：chapter_id=XXX
+        // 关键修复：每集地址必须带 https:// 前缀，避免 drpy2.min.js 的 playParse 对纯字母数字 chapter_id 误执行 base64Decode 导致乱码
         var eps = [];
         var seen2 = {};
-        var re = /chapter_id=([A-Za-z0-9]+)/g;
+        var re = /chapter_id=([A-Za-z0-9]{4,})/g;
         var m;
         var seq = 0;
         while ((m = re.exec(html)) !== null) {
@@ -116,7 +108,7 @@ var rule = {
             if (seen2[cid]) continue;
             seen2[cid] = 1;
             seq++;
-            eps.push('第' + seq + '集$' + cid);
+            eps.push('第' + seq + '集$' + HOST + '/user/amp/content_pframe_url?chapter_id=' + cid + '&level=low&expires=3600');
         }
 
         if (!eps.length) throw new Error('未找到剧集');
@@ -133,15 +125,20 @@ var rule = {
     `,
 
     lazy: `js:
-        var cid = String(input || '').trim();
+        var rawIn = String(input || '').trim();
+        var cm = rawIn.match(/chapter_id=([A-Za-z0-9]+)/);
+        var cid = cm ? cm[1] : rawIn;
         if (!cid) throw new Error('无法识别剧集');
 
         var H = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0.0.0 Safari/537.36',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
             'Referer': HOST + '/'
         };
 
-        var raw = request(HOST + '/user/amp/content_pframe_url?chapter_id=' + cid + '&level=low&expires=3600', {headers: H});
+        var apiUrl = rawIn.indexOf('http') === 0
+            ? rawIn
+            : (HOST + '/user/amp/content_pframe_url?chapter_id=' + cid + '&level=low&expires=3600');
+        var raw = request(apiUrl, {headers: H});
 
         var j = null;
         try { j = JSON.parse(raw); } catch (e) { j = null; }
@@ -150,15 +147,44 @@ var rule = {
         var vm = String(j.data).match(/vid=([A-Za-z0-9\\-]+)/);
         if (!vm) throw new Error('未解析到 vid');
 
-        // 该站 m3u8 由 vid 直接拼接
-        var m3u8 = 'https://xgct-video.vzcdn.net/' + vm[1] + '/playlist.m3u8';
+        var base = 'https://xgct-video.vzcdn.net/' + vm[1] + '/';
+        var masterUrl = base + 'playlist.m3u8';
+        var playUrl = masterUrl;
+
+        // 优先直接解析主清单，挑选 1080p/720p 或最高码率子清单，避免部分 TVBox 播放器默认落 240p 或解析主清单失败
+        try {
+            var m3 = request(masterUrl, {headers: H});
+            if (m3 && m3.indexOf('#EXT-X-STREAM-INF') >= 0) {
+                var lines = m3.split(/\\r?\\n/);
+                var bestSub = '';
+                var bestBw = -1;
+                for (var i = 0; i < lines.length; i++) {
+                    var ln = lines[i].trim();
+                    if (ln.indexOf('#EXT-X-STREAM-INF') === 0) {
+                        var bwm = ln.match(/BANDWIDTH=(\\d+)/);
+                        var bw = bwm ? Number(bwm[1]) : 0;
+                        var nextLn = (lines[i + 1] || '').trim();
+                        if (nextLn && nextLn.charAt(0) !== '#') {
+                            // 优先最高码率（1080p/720p）
+                            if (bw >= bestBw) {
+                                bestBw = bw;
+                                bestSub = nextLn;
+                            }
+                        }
+                    }
+                }
+                if (bestSub) {
+                    playUrl = /^https?:/.test(bestSub) ? bestSub : (base + bestSub.replace(/^\\/+/, ''));
+                }
+            }
+        } catch (e) {}
 
         input = {
             jx: 0,
             parse: 0,
-            url: m3u8,
+            url: playUrl,
             header: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/122.0.0.0 Safari/537.36',
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
                 'Referer': HOST + '/'
             }
         };

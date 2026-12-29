@@ -75,7 +75,7 @@
       "name": "西瓜卡通",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/xigua.js?v=1",
+      "ext": "https://hibanama.github.io/t/xigua.js?v=2",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0
@@ -95,7 +95,7 @@
       "name": "独播库动漫",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/dbku-anime.js?v=1",
+      "ext": "https://hibanama.github.io/t/dbku-anime.js?v=2",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -105,7 +105,7 @@
       "name": "劇迷Gimy 動漫（测试）",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/gimy.js?v=1",
+      "ext": "https://hibanama.github.io/t/gimy.js?v=2",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -115,7 +115,7 @@
       "name": "OmoFun 动漫",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/omofun.js?v=1",
+      "ext": "https://hibanama.github.io/t/omofun.js?v=2",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -125,7 +125,7 @@
       "name": "樱花动漫",
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2.min.js",
-      "ext": "https://hibanama.github.io/t/yhdm.js?v=1",
+      "ext": "https://hibanama.github.io/t/yhdm.js?v=2",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0

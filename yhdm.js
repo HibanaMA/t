@@ -127,7 +127,7 @@ var rule = {
             if (seen[epKey]) continue;
             seen[epKey] = 1;
             var epTxt = String(m[3]).replace(/[#$]/g, ' ').trim();
-            eps.push(epTxt + '$' + epKey);
+            eps.push(epTxt + '$' + HOST + '/vod-play/' + epKey + '.html');
         }
         if (eps.length > 1) eps.reverse();
         if (!eps.length) throw new Error('未找到剧集列表');
@@ -144,8 +144,10 @@ var rule = {
     `,
 
     lazy: `js:
-        var epKey = String(input || '').trim();
-        if (!/^\\d+\\/[^\\/]+$/.test(epKey)) throw new Error('无法识别剧集：' + epKey);
+        var rawIn = String(input || '').trim();
+        var km = rawIn.match(/\\/vod-play\\/(\\d+\\/[^\\/.]+)/) || rawIn.match(/^(\\d+\\/[^\\/]+)$/);
+        var epKey = km ? km[1] : '';
+        if (!epKey) throw new Error('无法识别剧集：' + rawIn);
 
         var raw = request(HOST + '/_get_plays/' + epKey, {
             headers: {

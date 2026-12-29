@@ -122,14 +122,14 @@ var rule = {
             var epPath = m[1];
             if (seen[epPath]) continue;
             seen[epPath] = 1;
-            eps.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + epPath);
+            eps.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + HOST + epPath);
         }
         if (!eps.length) {
             var re2 = /href="(\\/video\\/\\d+-\\d+\\.html)"[^>]*title="([^"]+)"/g;
             while ((m = re2.exec(html)) !== null) {
                 if (seen[m[1]]) continue;
                 seen[m[1]] = 1;
-                eps.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + m[1]);
+                eps.push(String(m[2]).replace(/[#$]/g, ' ').trim() + '$' + HOST + m[1]);
             }
         }
         // 页面默认倒序，翻转为正序第1集起
