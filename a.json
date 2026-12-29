@@ -79,6 +79,126 @@
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0
+    },
+    {
+      "key": "drpy_js_acfun",
+      "name": "AcFun 番剧",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/acfun.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_dbku_anime",
+      "name": "独播库动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/dbku-anime.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_gimy",
+      "name": "劇迷Gimy 動漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/gimy.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_omofun",
+      "name": "OmoFun 动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/omofun.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_yhdm",
+      "name": "樱花动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/yhdm.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_anime1cc",
+      "name": "Anime1.cc",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/anime1cc.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_modu",
+      "name": "魔都动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/modu.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_baofeng",
+      "name": "暴风动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/baofeng.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_hongniu",
+      "name": "红牛动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/hongniu.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_yinghuazy",
+      "name": "樱花资源动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/yinghuazy.js?v=1",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_ruyi",
+      "name": "如意动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/ruyi.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_huya",
+      "name": "虎牙动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2.min.js",
+      "ext": "https://hibanama.github.io/t/huya.js?v=1",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
     }
   ],
   "parses": [],
