@@ -1,0 +1,227 @@
+{
+  "sites": [
+    {
+      "key": "drpy_js_cycdm",
+      "name": "次元城动画",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/cycdm.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_mifun",
+      "name": "MiFun",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/mifun.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_anime1in",
+      "name": "Anime1.in",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/anime1in.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_xifan",
+      "name": "稀饭动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/xifan.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_bainiao",
+      "name": "白鸟社",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/bainiao.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_giri_year",
+      "name": "GiriGiri 年份",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/giri-year.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_giri_type",
+      "name": "GiriGiri 类型",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/giri-type.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_xigua",
+      "name": "西瓜卡通",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/xigua.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_acfun",
+      "name": "AcFun 番剧",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/acfun.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_dbku_anime",
+      "name": "独播库动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/dbku-anime.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_gimy",
+      "name": "劇迷Gimy 動漫（测试）",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/gimy.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_omofun",
+      "name": "OmoFun 动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/omofun.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_yhdm",
+      "name": "樱花动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/yhdm.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_anime1cc",
+      "name": "Anime1.cc（测试）",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/anime1cc.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_modu",
+      "name": "魔都动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/modu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_baofeng",
+      "name": "暴风动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/baofeng.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_hongniu",
+      "name": "红牛动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/hongniu.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_yinghuazy",
+      "name": "樱花资源动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/yinghuazy.js",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_ruyi",
+      "name": "如意动漫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/ruyi.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_huya",
+      "name": "虎牙动漫（测试）",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/huya.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_Hanime1",
+      "name": "Hanime1 動畫",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/hanime1.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
+      "key": "drpy_js_Jable",
+      "name": "Jable",
+      "type": 3,
+      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
+      "ext": "https://hibanama.github.io/t/jable.js",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    }
+  ],
+  "parses": [],
+  "flags": [],
+  "lives": []
+}
