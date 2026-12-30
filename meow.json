@@ -81,16 +81,6 @@
       "filterable": 0
     },
     {
-      "key": "drpy_js_acfun",
-      "name": "AcFun 番剧",
-      "type": 3,
-      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
-      "ext": "https://hibanama.github.io/t/acfun.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
       "key": "drpy_js_dbku_anime",
       "name": "独播库动漫",
       "type": 3,
@@ -126,16 +116,6 @@
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
       "ext": "https://hibanama.github.io/t/yhdm.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "drpy_js_anime1cc",
-      "name": "Anime1.cc（测试）",
-      "type": 3,
-      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
-      "ext": "https://hibanama.github.io/t/anime1cc.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
@@ -186,16 +166,6 @@
       "type": 3,
       "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
       "ext": "https://hibanama.github.io/t/ruyi.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0
-    },
-    {
-      "key": "drpy_js_huya",
-      "name": "虎牙动漫（测试）",
-      "type": 3,
-      "api": "https://hibanama.github.io/t/drpy2-meow.min.js",
-      "ext": "https://hibanama.github.io/t/huya.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0
